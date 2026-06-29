@@ -31,6 +31,12 @@ jobs:
           context: .
           push: true
           tags: ${{ secrets.GCP_REGION }}-docker.pkg.dev/${{ secrets.GCP_PROJECT_ID }}/${{ secrets.GCP_ARTIFACT_REPOSITORY }}/astrology-website:${{ github.sha }}
+          build-args: |
+            NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL }}
+            NEXT_PUBLIC_CALCOM_EMBED_URL=${{ secrets.NEXT_PUBLIC_CALCOM_EMBED_URL }}
+            NEXT_PUBLIC_UPI_ID=${{ secrets.NEXT_PUBLIC_UPI_ID }}
+            NEXT_PUBLIC_UPI_NAME=${{ secrets.NEXT_PUBLIC_UPI_NAME }}
+            NEXT_PUBLIC_UPI_QR_IMAGE_URL=${{ secrets.NEXT_PUBLIC_UPI_QR_IMAGE_URL }}
 
       - name: Deploy to Cloud Run
         run: |
@@ -41,4 +47,5 @@ jobs:
             --allow-unauthenticated \
             --port=3000 \
             --min-instances=0 \
-            --max-instances=3
+            --max-instances=3 \
+            --set-env-vars="^##^NEXT_PUBLIC_SITE_URL=${{ secrets.NEXT_PUBLIC_SITE_URL }}##NEXT_PUBLIC_CALCOM_EMBED_URL=${{ secrets.NEXT_PUBLIC_CALCOM_EMBED_URL }}##NEXT_PUBLIC_UPI_ID=${{ secrets.NEXT_PUBLIC_UPI_ID }}##NEXT_PUBLIC_UPI_NAME=${{ secrets.NEXT_PUBLIC_UPI_NAME }}##NEXT_PUBLIC_UPI_QR_IMAGE_URL=${{ secrets.NEXT_PUBLIC_UPI_QR_IMAGE_URL }}##SUPABASE_URL=${{ secrets.SUPABASE_URL }}##SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}##SUPABASE_SERVICE_ROLE_KEY=${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}##CALCOM_WEBHOOK_SECRET=${{ secrets.CALCOM_WEBHOOK_SECRET }}"

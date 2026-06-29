@@ -86,7 +86,9 @@ export async function POST(request: Request) {
       successUrl: `${getBaseUrl()}/thank-you?booking=${booking.id}`,
     });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unable to submit booking.";
+    console.error("Booking submission failed:", error);
+    const message =
+      (error as { message?: string } | null)?.message || "Unable to submit booking.";
     return NextResponse.json({ message }, { status: 400 });
   }
 }

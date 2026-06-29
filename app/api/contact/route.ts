@@ -30,7 +30,9 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unable to submit contact form.";
+    console.error("Contact submission failed:", error);
+    const message =
+      (error as { message?: string } | null)?.message || "Unable to submit contact form.";
     return NextResponse.json({ message }, { status: 400 });
   }
 }

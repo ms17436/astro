@@ -14,7 +14,7 @@ export const siteConfig = {
   description:
     "Personal astrology consultations for career, marriage, family, finance, and spiritual guidance with Mayank Vashishtha.",
   phone: "+91 98765 43210",
-  email: "mayank@example.com",
+  email: "nityaastrology@gmail.com",
   location: "India",
 };
 
